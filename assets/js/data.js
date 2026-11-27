@@ -18,7 +18,9 @@ window.SITE = (() => {
     { label: ['الرئيسية', 'Home'], path: '' },
     { label: ['أعمالي', 'Work'], path: '/projects' },
     { label: ['الخدمات', 'Services'], path: '/services' },
+    { label: ['احسب التكلفة', 'Cost calculator'], path: '/estimate' },
     { label: ['عنّي', 'About'], path: '/about' },
+    { label: ['المقالات', 'Articles'], path: '/articles' },
     { label: ['تواصل', 'Contact'], path: '/contact' },
   ];
 
@@ -63,7 +65,7 @@ window.SITE = (() => {
   const P = (o) => o;
   const projects = [
     P({
-      slug: 'dream-fitness', name: ['دريم فتنس', 'Dream Fitness'], mono: 'DF', category: 'fitness', color: '#E4572E', featured: true, lead: true,
+      slug: 'dream-fitness', name: ['حلم الرشاقة (Dream Fitness)', 'Dream Fitness'], art: 'dreamfitness', mono: 'DF', category: 'fitness', color: '#E4572E', featured: true, lead: true,
       company: 'Dream Fitness · KSA',
       tagline: ['منصة لياقة سعودية: اشتراكات وخطط تغذية ومتجر، بأربع بوابات دفع', 'A Saudi fitness platform: subscriptions, nutrition plans and a store, on four payment gateways'],
       challenge: ['المنصة محتاجة تبيع اشتراكات ومنتجات بأكتر من بوابة دفع وتقسيط، وتتابع تقدم العميل، وتقدم دعم فوري بالشات والمكالمات.', 'The platform sells subscriptions and products through several pay-now and pay-later gateways, tracks customer progress and offers live support by chat and call.'],
@@ -81,7 +83,7 @@ window.SITE = (() => {
     }),
     P({
       slug: 'sukna', name: ['سكنة', 'Sukna'], mono: 'SK', category: 'realestate', color: '#2F80ED', featured: true,
-      icon: 'sukna_icon', phones: ['sukna1', 'sukna2', 'sukna3'], appStore: 'https://apps.apple.com/sa/app/id6745800622',
+      icon: 'sukna_icon', phones: ['sukna1', 'sukna2', 'sukna3'], rating: 5.0, ratingCount: 8, appStore: 'https://apps.apple.com/sa/app/id6745800622',
       company: 'Sukna · KSA',
       tagline: ['منصة عقارية سعودية بـ CRM للمبيعات وتوثيق نفاذ ودفع ميسر', 'A Saudi real estate platform with a sales CRM, Nafath verification and Moyasar payments'],
       challenge: ['فريق المبيعات محتاج يوزع العملاء المحتملين بعدل، ويتابع الحجوزات وجداول الأقساط، ويتأكد من هوية المشتري.', 'The sales team needs to share leads fairly, follow reservations and installment schedules, and verify who the buyer is.'],
@@ -187,7 +189,7 @@ window.SITE = (() => {
     }),
     P({
       slug: 'ribat-elkhayl', name: ['رباط الخيل', 'Ribat Alkhail'], mono: 'RK', category: 'equestrian', color: '#C0262D', featured: true,
-      icon: 'ribatapp_icon', shot: 'ribat', phones: ['ribatapp1', 'ribatapp2', 'ribatapp3'], link: 'https://ribatalkhaylsa.com/',
+      icon: 'ribatapp_icon', shot: 'ribat', phones: ['ribatapp1', 'ribatapp2', 'ribatapp3'], pages: ['cx_horse_leash2'], rating: 4.6, ratingCount: 5, link: 'https://ribatalkhaylsa.com/',
       appStore: 'https://apps.apple.com/sa/app/id6466174956', googlePlay: 'https://play.google.com/store/apps/details?id=com.horse_leash.horse_leash',
       company: 'Ribat Elkhayl · KSA',
       tagline: ['سوق خدمات الفروسية في السعودية: تطبيق للعملاء وتطبيقات لمقدمي الخدمة والمدربين ولوحة تحكم', 'A Saudi equestrian marketplace: a customer app, apps for providers and trainers, and a dashboard'],
@@ -289,6 +291,7 @@ window.SITE = (() => {
     }),
     P({
       slug: 'sarbloh', name: ['Sarbloh Blades', 'Sarbloh Blades'], mono: 'SB', category: 'cms', color: '#8E1B1B', freelance: true,
+      art: 'sarbloh', photos: ['sarbloh_cookware', 'sarbloh_bakeware', 'sarbloh_bata'],
       tagline: ['متجر سيوف وأدوات على WordPress و WooCommerce بثيم مخصص', 'A blades store on WordPress and WooCommerce with a custom child theme'],
       challenge: ['استلام موقع قائم على سيرفر حي، وتطويره من غير ما يقع أو يخسر بيانات.', 'Taking over a live site on a production server and improving it without downtime or data loss.'],
       solution: ['جهزت Git ونسخ احتياطية قبل كل رفع، وطورت الثيم المخصص والهيدر والفوتر وصفحات المتجر والجملة.', 'I set up Git and a backup before every upload, then developed the child theme, header, footer, shop and wholesale pages.'],
@@ -386,7 +389,7 @@ window.SITE = (() => {
     }),
     P({
       slug: 'qanon', name: ['قانون أونلاين', 'Qanon Online'], mono: 'ق', category: 'legal', color: '#A67C3D',
-      icon: 'qanon_icon', shot: 'qanonline', phones: ['qanon1', 'qanon2', 'qanon3'], link: 'https://qanonline.com/', googlePlay: 'https://play.google.com/store/apps/details?id=com.qanon.user',
+      icon: 'qanon_icon', shot: 'qanonline', pages: ['cx_qanon2'], phones: ['qanon1', 'qanon2', 'qanon3'], link: 'https://qanonline.com/', googlePlay: 'https://play.google.com/store/apps/details?id=com.qanon.user',
       tagline: ['منصة قانونية بتطبيق للعميل وتطبيق للمحامي', 'A legal platform with a client app and a lawyer app'],
       about: ['منصة قانون بتخلي العميل يلاقي محامي ويطلب خدمة أو استشارة، ومعاها تطبيق منفصل للمحامي يدير منه مواعيده وطلباته.', 'Qanon lets clients find a lawyer and request a service or consultation, with a separate lawyer app to manage appointments and requests.'],
       features: [['تطبيق العميل على Google Play', 'Client app on Google Play'], ['تطبيق المحامي لإدارة المواعيد والطلبات', 'Lawyer app for appointments and requests'], ['حجز مواعيد واستشارات', 'Appointment and consultation booking']],
@@ -394,7 +397,7 @@ window.SITE = (() => {
     }),
     P({
       slug: 'modawla', name: ['مداولة', 'Modawla'], mono: 'مد', category: 'legal', color: '#8C6D3F',
-      shot: 'modawla', link: 'https://modawla.com/',
+      shot: 'modawla', pages: ['cx_modawla_dashboard', 'cx_modawla2'], link: 'https://modawla.com/',
       tagline: ['برنامج لإدارة مكاتب المحاماة والتحول الرقمي فيها', 'Software for running law firms and taking them digital'],
       about: ['مداولة منصة لمكاتب المحاماة: إدارة القضايا والعملاء والمواعيد والفريق من مكان واحد، على الويب والموبايل.', 'Modawla is a platform for law firms: cases, clients, appointments and the team managed in one place, on web and mobile.'],
       features: [['إدارة القضايا والعملاء', 'Case and client management'], ['المواعيد والجلسات', 'Appointments and hearings'], ['تطبيق موبايل للمكتب', 'A mobile app for the firm']],
@@ -418,7 +421,7 @@ window.SITE = (() => {
     }),
     P({
       slug: 'horses-org', name: ['جمعية الخيل', 'Horses Association'], mono: 'خ', category: 'equestrian', color: '#1F7A3A',
-      shot: 'horses', link: 'https://horses.org.sa/ar',
+      shot: 'horses', pages: ['cx_horses2'], link: 'https://horses.org.sa/ar',
       tagline: ['نظام إدارة وموقع لجمعية خيل سعودية', 'A management system and website for a Saudi horse association'],
       about: ['موقع ونظام إدارة لجمعية الخيل: الأخبار والفعاليات والعضوية وخدمات الأعضاء.', 'A website and management system for the horse association: news, events, membership and member services.'],
       features: [['الأخبار والفعاليات', 'News and events'], ['العضوية وخدمات الأعضاء', 'Membership and member services'], ['لوحة إدارة للمحتوى', 'A content admin panel']],
@@ -505,17 +508,20 @@ window.SITE = (() => {
       tech: ['Web'],
     }),
     P({
-      slug: 'misrelaan', name: ['مصر إعلان', 'Misr Elaan'], mono: 'ME', category: 'websites', color: '#F97316',
-      tagline: ['منصة إعلانات', 'An advertising platform'],
-      about: ['منصة لنشر الإعلانات وتصفحها حسب القسم.', 'A platform to post and browse ads by category.'],
-      features: [['نشر الإعلانات', 'Ad posting'], ['تصفح حسب القسم', 'Browse by category']],
+      slug: 'misrelaan', name: ['مصر الآن', 'Misr Elaan'], mono: 'ME', category: 'media', color: '#C62828',
+      shot: 'cx_misrelaan', pages: ['cx_misrelaan2'],
+      tagline: ['بوابة أخبار مصرية بأقسام كتير ومساحات إعلانية', 'An Egyptian news portal with many sections and ad spaces'],
+      about: ['موقع أخبار بأقسام للسياسة والاقتصاد والرياضة وغيرها، وأسعار يومية، ومساحات إعلانية للمعلنين.', 'A news site with politics, economy, sports and more, daily prices, and ad spaces for advertisers.'],
+      features: [['أقسام أخبار متعددة', 'Many news sections'], ['شريط أخبار عاجلة', 'Breaking-news ticker'], ['مساحات إعلانية', 'Ad spaces'], ['لوحة نشر', 'A publishing dashboard']],
       tech: ['Laravel', 'MySQL'],
     }),
     P({
-      slug: 'zado', name: ['زادو', 'Zado'], mono: 'ZD', category: 'delivery', color: '#16A34A',
-      tagline: ['منصة توصيل بتطبيق للعميل وتطبيق للسائق ولوحة تحكم', 'A delivery platform with customer and driver apps and an admin dashboard'],
-      about: ['منصة توصيل مبنية على نفس أساس Will-Go: تطبيق للعميل، وتطبيق للسائق، ولوحة تحكم للإدارة.', 'A delivery platform built on the same base as Will-Go: a customer app, a driver app and an admin dashboard.'],
-      features: [['تطبيق العميل', 'Customer app'], ['تطبيق السائق', 'Driver app'], ['لوحة تحكم للإدارة', 'Admin dashboard']],
+      slug: 'zado', name: ['زادو', 'Zado'], mono: 'ZD', category: 'delivery', color: '#16A34A', featured: true,
+      art: 'zado1', photos: ['zado2', 'zado3', 'zado4'],
+      tagline: ['تطبيق طلبات وتوصيل في النجف بالعراق: +500 مستخدم و+300 أوردر', 'An ordering and delivery app in Najaf, Iraq: 500+ users and 300+ orders'],
+      about: ['منظومة توصيل كاملة من 5 أجزاء: تطبيق العميل (أندرويد و iOS)، وتطبيق السائق بتتبع لحظي، ولوحة تحكم الأدمن، ولوحة المطعم، و API على Laravel. مبنية على نفس أساس Will-Go.',
+          'A complete five-part delivery system: the customer app (Android and iOS), a driver app with live tracking, the admin dashboard, a restaurant dashboard and a Laravel API. Built on the same base as Will-Go.'],
+      features: [['تطبيق العميل لأندرويد و iOS', 'Customer app for Android and iOS'], ['تطبيق السائق بتتبع لحظي', 'Driver app with live tracking'], ['لوحة تحكم الأدمن', 'Admin dashboard'], ['لوحة المطعم', 'Restaurant dashboard'], ['API على Laravel', 'A Laravel API']],
       tech: ['Laravel', 'MySQL', 'Sanctum', 'Pusher'],
     }),
     P({
@@ -532,6 +538,86 @@ window.SITE = (() => {
       features: [['منتجات وأقسام', 'Products and categories'], ['سلة وطلبات', 'Cart and orders']],
       tech: ['Laravel', 'REST APIs'],
     }),
+    P({
+      slug: 'akar', name: ['عقار', 'Akar'], mono: 'AK', category: 'realestate', color: '#B45309',
+      shot: 'cx_akar',
+      tagline: ['منصة عقارات للبيع والإيجار ببحث وتصنيفات', 'A property platform for sale and rent, with search and categories'],
+      about: ['موقع عقارات بيعرض العقارات حسب النوع (شقق، فلل، تحت الإنشاء، أراضي)، ببحث وعقارات مميزة وطلب عقار.', 'A property site listing apartments, villas, off-plan units and land, with search, featured listings and property requests.'],
+      features: [['بحث وتصنيفات العقارات', 'Property search and categories'], ['عقارات مميزة', 'Featured listings'], ['طلب عقار وإضافة عقار', 'Request or list a property']],
+      tech: ['Laravel', 'MySQL'],
+    }),
+    P({
+      slug: 'astora', name: ['الأسطورة', 'Al Ostora'], mono: 'OS', category: 'realestate', color: '#EA580C',
+      shot: 'cx_astora', pages: ['cx_astora2'],
+      tagline: ['موقع شركة عقارية لإيجاد السكن المناسب', 'A real estate company site for finding the right home'],
+      about: ['موقع شركة الأسطورة العقارية بعرض المشاريع والوحدات ونموذج تواصل.', 'Al Ostora real estate company site with projects, units and a contact form.'],
+      features: [['عرض المشاريع والوحدات', 'Projects and units'], ['نموذج تواصل', 'Contact form']],
+      tech: ['Laravel', 'MySQL'],
+    }),
+    P({
+      slug: 'ashal', name: ['أسهل', 'Ashal'], mono: 'AS', category: 'delivery', color: '#7C3AED',
+      shot: 'cx_ashal', pages: ['cx_ashal2'],
+      tagline: ['تطبيق نقل وتوصيل منتجات بموقع تعريفي', 'A product delivery app with a landing site'],
+      about: ['موقع تعريفي لتطبيق أسهل لتوصيل المنتجات، بروابط App Store و Google Play.', 'A landing site for the Ashal product delivery app, with App Store and Google Play links.'],
+      features: [['صفحة تعريفية للتطبيق', 'App landing page'], ['روابط المتاجر', 'Store links'], ['تطبيقات العميل والسائق', 'Customer and driver apps']],
+      tech: ['Laravel', 'REST APIs'],
+    }),
+    P({
+      slug: 'doccure', name: ['دوك كيور', 'DocCure'], mono: 'DC', category: 'booking', color: '#0EA5E9',
+      shot: 'cx_doctors',
+      tagline: ['منصة حجز مواعيد مع الدكاترة والعيادات', 'A booking platform for doctors and clinics'],
+      about: ['ابحث عن دكتور حسب التخصص والمدينة واحجز موعدك أونلاين، مع صفحات للعيادات والتخصصات.', 'Find a doctor by specialty and city and book online, with pages for clinics and specialties.'],
+      features: [['بحث بالتخصص والمدينة', 'Search by specialty and city'], ['حجز مواعيد أونلاين', 'Online appointment booking'], ['العيادات والتخصصات', 'Clinics and specialties']],
+      tech: ['Laravel', 'MySQL'],
+    }),
+    P({
+      slug: 'sofra', name: ['سفرة', 'Sofra'], mono: 'SF', category: 'delivery', color: '#DC2626',
+      shot: 'cx_sofra',
+      tagline: ['منصة طلب أكل من المطاعم', 'A food ordering platform for restaurants'],
+      about: ['ابحث عن مطعمك المفضل واطلب أونلاين، بحساب للمطعم وحساب للعميل.', 'Find your favorite restaurant and order online, with restaurant and customer accounts.'],
+      features: [['بحث عن المطاعم', 'Restaurant search'], ['سلة وطلبات', 'Cart and orders'], ['حساب للمطعم', 'Restaurant accounts']],
+      tech: ['Laravel', 'MySQL'],
+    }),
+    P({
+      slug: 'food-empire', name: ['فود إمباير', 'Food Empire'], mono: 'FE', category: 'commerce', color: '#F59E0B',
+      shot: 'cx_resturant_menu', pages: ['cx_resturant_menu2'],
+      tagline: ['منيو وطلب أونلاين لمتجر فواكه', 'An online menu and ordering for a fruit store'],
+      about: ['موقع منيو تفاعلي بأصناف الفواكه والأسعار وإضافة للسلة.', 'An interactive menu site with fruit items, prices and add-to-cart.'],
+      features: [['منيو تفاعلي', 'Interactive menu'], ['سلة وطلب', 'Cart and ordering']],
+      tech: ['Laravel', 'JavaScript'],
+    }),
+    P({
+      slug: 'mansour', name: ['منصور للأدوات الكهربائية', 'Mansour Electric'], mono: 'MN', category: 'commerce', color: '#B91C1C',
+      shot: 'cx_mansour_ecommerce', pages: ['cx_mansour_ecommerce2'],
+      tagline: ['متجر أدوات وقواطع كهربائية', 'An online store for electrical supplies'],
+      about: ['متجر إلكتروني لمنتجات الكهرباء بتصنيفات وسلة وطلبات.', 'An e-commerce store for electrical products with categories, cart and orders.'],
+      features: [['تصنيفات المنتجات', 'Product categories'], ['سلة وطلبات', 'Cart and orders'], ['لوحة إدارة', 'Admin panel']],
+      tech: ['Laravel', 'MySQL'],
+    }),
+    P({
+      slug: 'movo7', name: ['موبايلات', 'Movo7'], mono: 'MV', category: 'commerce', color: '#9333EA',
+      shot: 'cx_movo7', pages: ['cx_movo7_2'],
+      tagline: ['متجر موبايلات وإلكترونيات', 'A mobile phones and electronics store'],
+      about: ['متجر إلكتروني للموبايلات والإكسسوارات بعروض وتصنيفات.', 'An online store for phones and accessories with offers and categories.'],
+      features: [['عروض وتصنيفات', 'Offers and categories'], ['سلة وطلبات', 'Cart and orders']],
+      tech: ['Laravel', 'MySQL'],
+    }),
+    P({
+      slug: 'souq-mahala', name: ['سوق المحلة', 'Souq Mahala'], mono: 'SM', category: 'commerce', color: '#1D4ED8',
+      shot: 'cx_souq_mahala', pages: ['cx_souq_mahala2'],
+      tagline: ['سوق إلكتروني لمتاجر المحلة الكبرى', 'An online marketplace for Mahalla stores'],
+      about: ['منصة بتجمع متاجر المدينة في سوق واحد بتصنيفات وعروض.', 'A platform bringing the city stores into one marketplace with categories and offers.'],
+      features: [['متاجر متعددة', 'Multiple stores'], ['تصنيفات وعروض', 'Categories and offers'], ['سلة وطلبات', 'Cart and orders']],
+      tech: ['Laravel', 'MySQL'],
+    }),
+    P({
+      slug: 'doma', name: ['دوما', 'DOMA'], mono: 'DO', category: 'commerce', color: '#111827',
+      shot: 'cx_doma_website',
+      tagline: ['متجر أزياء أونلاين', 'An online fashion store'],
+      about: ['متجر أزياء بأقسام للرجال والسيدات والإكسسوارات والجديد.', 'A fashion store with men\'s, women\'s, accessories and new arrivals sections.'],
+      features: [['أقسام الأزياء', 'Fashion sections'], ['سلة وطلبات', 'Cart and orders']],
+      tech: ['Laravel', 'MySQL'],
+    }),
   ];
 
   const services = [
@@ -540,6 +626,7 @@ window.SITE = (() => {
       summary: ['APIs نظيفة وموثقة لتطبيقات الموبايل والويب، بتكبر مع مشروعك.', 'Clean, documented APIs for mobile and web apps that grow with your business.'],
       intro: ['بصمم قاعدة البيانات والـ APIs من الأول، أو بستلم مشروع قائم وأكمله. كل endpoint موثق في OpenAPI و Postman عشان فريق الموبايل يشتغل من غير ما يستناني.', 'I design the database and APIs from scratch, or take over an existing project and finish it. Every endpoint is documented in OpenAPI and Postman so the mobile team never waits on me.'],
       includes: [['تصميم قاعدة البيانات وعلاقاتها', 'Database design and relations'], ['Sanctum وصلاحيات RBAC', 'Sanctum auth and RBAC'], ['توثيق OpenAPI / Swagger و Postman', 'OpenAPI / Swagger and Postman docs'], ['اختبارات PHPUnit / Pest', 'PHPUnit / Pest tests'], ['Queues و Redis و Horizon', 'Queues, Redis and Horizon']],
+      tiers: [{ name: ['أساسي', 'Starter'], price: 400, days: 10, includes: [['حتى 15 endpoint', 'Up to 15 endpoints'], ['تسجيل دخول', 'Authentication'], ['توثيق Postman', 'Postman docs']] }, { name: ['قياسي', 'Standard'], price: 900, days: 20, includes: [['حتى 40 endpoint', 'Up to 40 endpoints'], ['أدوار وصلاحيات', 'Roles and permissions'], ['Queues وإشعارات', 'Queues and notifications'], ['OpenAPI', 'OpenAPI']] }, { name: ['متقدم', 'Advanced'], price: 1800, days: 35, includes: [['منصة كاملة', 'A full platform'], ['دفع ومزايا لحظية', 'Payments and real-time'], ['اختبارات ونشر', 'Tests and deployment']] }],
       related: ['willgo', 'hypnova', 'qapad'],
     },
     {
@@ -547,6 +634,7 @@ window.SITE = (() => {
       summary: ['لوحة إدارة تشغّل بيها شغلك كله: محتوى وطلبات وتقارير وصلاحيات.', 'An admin panel that runs your whole business: content, orders, reports and roles.'],
       intro: ['ببني لوحات إدارة سريعة بـ Filament و Livewire، فيها الجداول والفلاتر والتقارير والصلاحيات اللي فريقك محتاجها فعلًا.', 'I build fast admin panels with Filament and Livewire, with the tables, filters, reports and roles your team actually needs.'],
       includes: [['إدارة المحتوى والطلبات والعملاء', 'Content, orders and customer management'], ['مؤشرات أداء وتقارير', 'KPIs and reports'], ['أدوار وصلاحيات لكل موظف', 'Roles and permissions per staff member'], ['سجل للعمليات', 'Activity logs']],
+      tiers: [{ name: ['أساسي', 'Starter'], price: 300, days: 7, includes: [['حتى 6 أقسام', 'Up to 6 resources'], ['تسجيل دخول', 'Login']] }, { name: ['قياسي', 'Standard'], price: 650, days: 14, includes: [['حتى 15 قسم', 'Up to 15 resources'], ['أدوار وصلاحيات', 'Roles and permissions'], ['تقارير', 'Reports']] }, { name: ['متقدم', 'Advanced'], price: 1200, days: 25, includes: [['لوحة كاملة', 'A full panel'], ['مؤشرات أداء', 'KPIs'], ['سجل العمليات', 'Activity logs']] }],
       related: ['dream-fitness', 'sukna', 'beensourcing'],
     },
     {
@@ -554,6 +642,7 @@ window.SITE = (() => {
       summary: ['دفع وتقسيط واسترداد عبر Tap و Tabby و Tamara و MiSPay و Moyasar و Paymob.', 'Payments, pay-later and refunds via Tap, Tabby, Tamara, MiSPay, Moyasar and Paymob.'],
       intro: ['بربط بوابات الدفع ورا واجهة واحدة مشتركة، عشان تضيف بوابة جديدة من غير ما تلمس باقي الكود، مع Webhooks وسجل لكل عملية.', 'I connect gateways behind one shared interface, so a new gateway never touches the rest of the code, with webhooks and a log for every transaction.'],
       includes: [['Tap و Tabby و Tamara و MiSPay', 'Tap, Tabby, Tamara and MiSPay'], ['Moyasar و Paymob', 'Moyasar and Paymob'], ['الاسترداد والتسويات والمحافظ', 'Refunds, settlements and wallets'], ['Webhooks آمنة وسجل مدفوعات', 'Secure webhooks and payment logs'], ['توثيق نفاذ (Nafath)', 'Nafath identity verification']],
+      tiers: [{ name: ['بوابة واحدة', 'One gateway'], price: 200, days: 4, includes: [['دفع واسترداد', 'Payments and refunds'], ['Webhooks', 'Webhooks']] }, { name: ['بوابتين', 'Two gateways'], price: 350, days: 7, includes: [['واجهة دفع مشتركة', 'A shared payment interface'], ['سجل المدفوعات', 'Payment logs']] }, { name: ['دفع + نفاذ', 'Payments + Nafath'], price: 600, days: 12, includes: [['حتى 4 بوابات', 'Up to 4 gateways'], ['تقسيط Tabby و Tamara', 'Tabby and Tamara pay-later'], ['توثيق نفاذ', 'Nafath verification']] }],
       related: ['dream-fitness', 'sukna', 'willgo'],
     },
     {
@@ -561,6 +650,7 @@ window.SITE = (() => {
       summary: ['Reverb و Pusher و LiveKit و Firebase للشات والمكالمات والتتبع الحي.', 'Reverb, Pusher, LiveKit and Firebase for chat, calls and live tracking.'],
       intro: ['ببني المزايا اللحظية: شات دعم، مكالمات صوت، تتبع توصيل، وإشعارات بتوصل في وقتها.', 'I build live features: support chat, voice calls, delivery tracking and notifications that arrive on time.'],
       includes: [['شات بـ Laravel Reverb أو Pusher', 'Chat with Laravel Reverb or Pusher'], ['مكالمات صوت وفيديو بـ LiveKit', 'Voice and video calls with LiveKit'], ['إشعارات Firebase', 'Firebase notifications'], ['تتبع حي للطلبات', 'Live order tracking']],
+      tiers: [{ name: ['شات', 'Chat'], price: 250, days: 5, includes: [['شات لحظي', 'Real-time chat'], ['إشعارات', 'Notifications']] }, { name: ['شات + تتبع', 'Chat + tracking'], price: 500, days: 10, includes: [['تتبع حي', 'Live tracking'], ['Pusher أو Reverb', 'Pusher or Reverb']] }, { name: ['شات + مكالمات', 'Chat + calls'], price: 800, days: 15, includes: [['مكالمات LiveKit', 'LiveKit calls'], ['شات دعم كامل', 'Full support chat']] }],
       related: ['dream-fitness', 'willgo'],
     },
     {
@@ -568,6 +658,7 @@ window.SITE = (() => {
       summary: ['قاعدة بيانات ودومين لكل عميل، وتجهيز تلقائي وآمن.', 'A database and domain per customer, provisioned automatically and safely.'],
       intro: ['بصمم منصات SaaS بعزل كامل لبيانات كل عميل، وتجهيز تلقائي للحساب والدومين الفرعي.', 'I design SaaS platforms with fully isolated customer data and automatic account and subdomain provisioning.'],
       includes: [['Multi-tenancy بقواعد بيانات منفصلة', 'Multi-tenancy with separate databases'], ['دومينات فرعية لكل عميل', 'A subdomain per customer'], ['خطط واشتراكات', 'Plans and subscriptions'], ['Drivers قابلة للتبديل', 'Swappable drivers']],
+      tiers: [{ name: ['أساسي', 'Starter'], price: 1200, days: 25, includes: [['Multi-tenancy', 'Multi-tenancy'], ['دومين فرعي لكل عميل', 'A subdomain per customer']] }, { name: ['قياسي', 'Standard'], price: 2000, days: 35, includes: [['خطط واشتراكات', 'Plans and subscriptions'], ['لوحة لكل عميل', 'A panel per customer']] }, { name: ['متقدم', 'Advanced'], price: 3200, days: 50, includes: [['دفع وفواتير', 'Payments and invoices'], ['Drivers قابلة للتبديل', 'Swappable drivers']] }],
       related: ['easyorder', 'beensourcing'],
     },
     {
@@ -575,6 +666,7 @@ window.SITE = (() => {
       summary: ['من تصميم Figma لموقع سريع ومتجاوب، أو ثيم WordPress أو Webflow بـ CMS.', 'From a Figma design to a fast responsive site, or a WordPress or Webflow build with a CMS.'],
       intro: ['بحول تصميمك لموقع مطابق بالبكسل، بحركة وأداء عالي، أو أبنيه على WordPress أو Webflow عشان تعدل المحتوى بنفسك.', 'I turn your design into a pixel-accurate site with motion and strong performance, or build it on WordPress or Webflow so you can edit the content yourself.'],
       includes: [['مطابقة التصميم على كل الشاشات', 'Design-accurate on every screen'], ['حركة وأداء عالي', 'Motion and strong performance'], ['WordPress و WooCommerce و Elementor', 'WordPress, WooCommerce and Elementor'], ['Webflow و CMS', 'Webflow and CMS'], ['SEO أساسي والنشر', 'Basic SEO and deployment']],
+      tiers: [{ name: ['صفحة واحدة', 'One page'], price: 250, days: 6, includes: [['من تصميم Figma', 'From a Figma design'], ['متجاوب', 'Responsive']] }, { name: ['موقع كامل', 'Full site'], price: 550, days: 12, includes: [['حتى 6 صفحات', 'Up to 6 pages'], ['حركة ونماذج', 'Motion and forms']] }, { name: ['CMS', 'CMS'], price: 900, days: 18, includes: [['WordPress أو Webflow', 'WordPress or Webflow'], ['تعديل المحتوى بنفسك', 'Edit the content yourself'], ['SEO أساسي', 'Basic SEO']] }],
       related: ['creatorxlabs', 'majesta', 'muqtana'],
     },
   ];
@@ -613,6 +705,7 @@ window.SITE = (() => {
     { q: ['بتربط بوابات الدفع السعودية؟', 'Do you integrate Saudi payment gateways?'], a: ['أيوه: Tap و Tabby و Tamara و MiSPay و Moyasar، ومعاهم توثيق الهوية عبر نفاذ. وفي مصر Paymob.', 'Yes: Tap, Tabby, Tamara, MiSPay and Moyasar, plus Nafath identity verification. In Egypt, Paymob.'] },
     { q: ['ممكن تستلم مشروع قائم؟', 'Can you take over an existing project?'], a: ['أيوه. ببدأ بمراجعة الكود والتسليم السابق، وأكتب خطة بالمتبقي، وبشتغل بـ Git ونسخ احتياطية قبل أي تعديل على السيرفر.', 'Yes. I start by reviewing the code and the previous handover, write a plan for what remains, and work with Git and backups before any server change.'] },
     { q: ['هستلم الكود كامل؟', 'Do I get the full source code?'], a: ['أيوه، الكود كامل على GitHub بتاعك وبيكون ملكك.', 'Yes. The full source code lives on your GitHub and it is yours.'] },
+    { q: ['المشروع بيتكلف كام؟', 'How much does a project cost?'], a: ['حسب النطاق والمزايا. الباقات بتبدأ من $250، وحاسبة التكلفة تديك رقم تقريبي في دقيقة.', 'It depends on the scope and features. Packages start at $250, and the cost calculator gives a rough figure in a minute.'] },
     { q: ['المشروع بياخد وقت قد إيه؟', 'How long does a project take?'], a: ['حسب النطاق. بتستلم خطة مكتوبة بالمراحل والمدة قبل ما نبدأ، وتتابع التقدم أول بأول.', 'It depends on the scope. You get a written plan with phases and timeline before we start, and you follow progress as it happens.'] },
   ];
 
@@ -623,5 +716,101 @@ window.SITE = (() => {
     { title: ['النشر والدعم', 'Launch and support'], body: ['أنشر على السيرفر، وأسلمك الكود والتوثيق، وأفضل متابع بعد الإطلاق.', 'I deploy to the server, hand over code and docs, and stay on after launch.'] },
   ];
 
-  return { profile, nav, categories, techLogos, projects, services, stats, jobs, skillGroups, faqs, steps };
+
+  /* Cost calculator. Prices are starting points in USD; edit them here. */
+  const estimate = {
+    types: [
+      { id: 'website', label: ['موقع من تصميم Figma', 'Website from a Figma design'], price: 250, days: 6 },
+      { id: 'dashboard', label: ['لوحة تحكم', 'Admin dashboard'], price: 400, days: 10 },
+      { id: 'api', label: ['باك إند و API لتطبيق موبايل', 'Back end and API for a mobile app'], price: 600, days: 14 },
+      { id: 'store', label: ['متجر إلكتروني', 'Online store'], price: 900, days: 20 },
+      { id: 'booking', label: ['منصة حجوزات أو خدمات', 'Booking or services platform'], price: 1100, days: 24 },
+      { id: 'platform', label: ['منصة متعددة الأدوار أو SaaS', 'Multi-role platform or SaaS'], price: 1800, days: 34 },
+    ],
+    features: [
+      { id: 'auth', label: ['تسجيل دخول وصلاحيات', 'Login and roles'], price: 80, days: 2 },
+      { id: 'payments', label: ['بوابة دفع', 'Payment gateway'], price: 200, days: 4 },
+      { id: 'bnpl', label: ['تقسيط Tabby أو Tamara', 'Tabby or Tamara pay-later'], price: 200, days: 4 },
+      { id: 'nafath', label: ['توثيق نفاذ', 'Nafath verification'], price: 250, days: 5 },
+      { id: 'chat', label: ['شات لحظي', 'Real-time chat'], price: 250, days: 5 },
+      { id: 'calls', label: ['مكالمات صوت وفيديو', 'Voice and video calls'], price: 350, days: 7 },
+      { id: 'tracking', label: ['خرائط وتتبع حي', 'Maps and live tracking'], price: 300, days: 6 },
+      { id: 'push', label: ['إشعارات', 'Push notifications'], price: 60, days: 1 },
+      { id: 'tenancy', label: ['Multi-tenancy', 'Multi-tenancy'], price: 400, days: 8 },
+      { id: 'sync', label: ['ربط Shopify أو نظام خارجي', 'Shopify or third-party sync'], price: 250, days: 5 },
+      { id: 'bilingual', label: ['عربي وإنجليزي', 'Arabic and English'], price: 80, days: 2 },
+      { id: 'docs', label: ['توثيق OpenAPI و Postman', 'OpenAPI and Postman docs'], price: 60, days: 1 },
+      { id: 'deploy', label: ['النشر على السيرفر', 'Server deployment'], price: 80, days: 2 },
+    ],
+    defaults: { type: 'api', features: ['auth', 'push', 'docs', 'deploy'] },
+  };
+
+  const articles = [
+    {
+      slug: 'saudi-payment-gateways', minutes: 3,
+      title: ['تختار بوابة الدفع المناسبة في السعودية إزاي؟', 'How to choose a payment gateway in Saudi Arabia'],
+      summary: ['الفرق بين الدفع المباشر والتقسيط، وإيه اللي لازم تسأل عنه قبل ما تختار.', 'Pay-now versus pay-later, and what to ask before you choose.'],
+      sections: [
+        { title: ['الدفع المباشر والتقسيط حاجتين مختلفين', 'Pay-now and pay-later are different products'], body: ['Tap و Moyasar بيقبلوا مدى وفيزا و Apple Pay. أما Tabby و Tamara فبيقسطوا المبلغ على العميل وبيدفعولك أنت كامل. أغلب المتاجر بتحتاج الاتنين.', 'Tap and Moyasar accept mada, Visa and Apple Pay. Tabby and Tamara split the amount for the customer and pay you in full. Most stores need both.'] },
+        { title: ['الاسترداد أهم من الدفع', 'Refunds matter more than payments'], body: ['اسأل عن الاسترداد الجزئي والكامل، وهل بيتم من الـ API ولا يدوي. الاسترداد اليدوي بيتحول لشغل يومي على فريقك.', 'Ask about partial and full refunds, and whether they run through the API or by hand. Manual refunds turn into daily work for your team.'] },
+        { title: ['اعتمد على الـ Webhooks مش على صفحة الرجوع', 'Trust webhooks, not the return page'], body: ['العميل ممكن يقفل الصفحة قبل ما يرجع لموقعك. الطلب لازم يتأكد من Webhook موقّع، ومع سجل لكل عملية.', 'The customer may close the page before returning to your site. Confirm the order from a signed webhook, with a log for every transaction.'] },
+        { title: ['خلي البوابات ورا واجهة واحدة', 'Put gateways behind one interface'], body: ['لما تكون كل بوابة Driver ورا واجهة مشتركة، إضافة بوابة جديدة بتاخد أيام مش أسابيع، ومن غير ما تلمس باقي الكود.', 'When each gateway is a driver behind one shared interface, adding a new one takes days, not weeks, without touching the rest of the code.'] },
+      ],
+    },
+    {
+      slug: 'api-contract-first', minutes: 3,
+      title: ['ليه عقد الـ API لازم يتكتب قبل ما فريق الموبايل يبدأ؟', 'Why the API contract comes before the mobile build'],
+      summary: ['خطوة صغيرة في الأول بتوفر أسابيع من الانتظار وإعادة الشغل.', 'A small first step that saves weeks of waiting and rework.'],
+      sections: [
+        { title: ['الفريقين يشتغلوا في نفس الوقت', 'Both teams work at the same time'], body: ['لما شكل كل طلب ورد يكون مكتوب في OpenAPI، فريق Flutter يبني الشاشات على بيانات تجريبية، والباك إند يتبني بالتوازي.', 'With every request and response written in OpenAPI, the Flutter team builds screens on mock data while the back end is built in parallel.'] },
+        { title: ['أخطاء أقل في الربط', 'Fewer integration bugs'], body: ['أسماء الحقول وأشكال الأخطاء والـ Pagination بتتفق مرة واحدة، بدل ما تتكتشف وقت الربط.', 'Field names, error shapes and pagination are agreed once, instead of discovered during integration.'] },
+        { title: ['Postman جاهز للاختبار', 'A ready Postman collection'], body: ['من نفس العقد بيطلع Postman Collection يقدر أي حد يجرب بيه الـ API، حتى العميل نفسه.', 'The same contract produces a Postman collection anyone can test the API with, even the client.'] },
+      ],
+    },
+    {
+      slug: 'taking-over-a-project', minutes: 3,
+      title: ['استلام مشروع من مطور سابق: تبدأ منين؟', 'Taking over a project from a previous developer'],
+      summary: ['خطوات بتحمي بياناتك وفلوسك قبل أول سطر كود.', 'Steps that protect your data and budget before the first line of code.'],
+      sections: [
+        { title: ['نسخة احتياطية قبل أي حاجة', 'A backup before anything else'], body: ['قبل أي تعديل: نسخة من الكود وقاعدة البيانات، وريبو Git لو مش موجود. كل رفع على السيرفر يسبقه Backup.', 'Before any change: a copy of the code and the database, and a Git repository if there is none. Every server upload comes after a backup.'] },
+        { title: ['مراجعة التسليم بصراحة', 'An honest handover review'], body: ['إيه اللي شغال فعلًا، وإيه اللي ناقص، وإيه اللي محتاج يتعاد. التقرير ده بيحدد السعر والمدة بشكل عادل.', 'What actually works, what is missing and what needs redoing. That report sets a fair price and timeline.'] },
+        { title: ['خطة بالمتبقي بس', 'A plan for what remains'], body: ['بدل ما نبدأ من الصفر، بنكمّل على المعمارية الموجودة ونقفل المتبقي بخطة يومية واضحة.', 'Instead of starting over, we finish on the existing architecture and close what remains with a clear daily plan.'] },
+      ],
+    },
+  ];
+
+  /* What the guide says for each section, like the template's mascot. */
+  const guide = {
+    lines: {
+      hero: ['أهلًا! أنا ياسر. تحب أوريك شغلي؟', "Hi! I'm Yasser. Want a quick tour?"],
+      featured: ['دي منصات شغالة مع مستخدمين حقيقيين.', 'These platforms run with real users.'],
+      services: ['اختار اللي محتاجه، والأسعار واضحة.', 'Pick what you need. Prices are upfront.'],
+      estimate: ['اعرف تكلفة مشروعك في دقيقة.', 'Price your project in a minute.'],
+      integrations: ['الدفع ونفاذ والشات شغالين عندي في الإنتاج.', 'Payments, Nafath and chat run in production.'],
+      process: ['هتعرف الخطة والسعر قبل ما نبدأ.', 'You get the plan and price before we start.'],
+      experience: ['دي الشركات اللي اشتغلت معاها.', 'These are the teams I worked with.'],
+      articles: ['كتبتلك نصايح قبل ما تبدأ.', 'A few tips before you start.'],
+      faq: ['لو عندك سؤال، غالبًا إجابته هنا.', "Got a question? It's probably here."],
+      cta: ['جاهز؟ ابعتلي فكرتك!', 'Ready? Send me your idea!'],
+      projects: ['فلتر حسب المجال أو دور بأي تقنية.', 'Filter by field or search any technology.'],
+      project: ['دي قصة المشروع والتقنيات اللي فيه.', "Here's the project and its stack."],
+      service: ['الباقات دي بداية، ونقدر نظبطها لمشروعك.', 'These packages are a start. We can tailor them.'],
+      calculator: ['اختار المزايا وشوف السعر بيتغير.', 'Pick features and watch the price change.'],
+      about: ['تعالى تعرف عني أكتر.', 'Come learn more about me.'],
+    },
+    extras: [
+      ['ببني APIs ولوحات تحكم بـ Laravel.', 'I build APIs and dashboards with Laravel.'],
+      ['أكتر من 3 سنين خبرة باك إند.', '3+ years of back-end experience.'],
+      ['Tap و Tabby و Tamara و Moyasar.', 'Tap, Tabby, Tamara and Moyasar.'],
+      ['كود نظيف وتسليم في الميعاد.', 'Clean code, delivered on time.'],
+    ],
+    answers: [
+      { q: ['المشروع هيتكلف كام؟', 'How much will it cost?'], a: ['الباقات بتبدأ من $250، والحاسبة تديك رقم تقريبي حسب المزايا.', 'Packages start at $250, and the calculator gives a rough figure for your features.'], action: ['افتح الحاسبة', 'Open the calculator'], path: '/estimate' },
+      { q: ['وريني أحسن شغلك', 'Show me your best work'], a: ['ابدأ بـ Dream Fitness: 4 بوابات دفع وشات ومكالمات دعم في منصة واحدة.', 'Start with Dream Fitness: four payment gateways, chat and support calls in one platform.'], action: ['شوف المشروع', 'See the project'], path: '/projects/dream-fitness' },
+      { q: ['بتربط بوابات الدفع؟', 'Do you integrate payments?'], a: ['أيوه: Tap و Tabby و Tamara و MiSPay و Moyasar و Paymob، ومعاهم نفاذ.', 'Yes: Tap, Tabby, Tamara, MiSPay, Moyasar and Paymob, plus Nafath.'], action: ['خدمة الدفع', 'Payments service'], path: '/services/payments' },
+      { q: ['عايز أتكلم معاك', 'I want to talk'], a: ['ابعتلي تفاصيل فكرتك، وهرد عليك بخطة ومدة وسعر.', "Send me your idea and I'll reply with a plan, timeline and price."], action: ['صفحة التواصل', 'Contact page'], path: '/contact' },
+    ],
+  };
+
+  return { profile, nav, categories, techLogos, projects, services, stats, jobs, skillGroups, faqs, steps, estimate, articles, guide };
 })();
