@@ -221,7 +221,7 @@ window.SITE = (() => {
       role: ['Laravel API و Filament والنشر وإعداد RevenueCat والمتاجر', 'Laravel API, Filament, deployment, RevenueCat and store setup'],
     }),
     P({
-      slug: 'koolabz', name: ['Koolabz', 'Koolabz'], mono: 'KZ', category: 'apps', color: '#7C5CFF', featured: true, freelance: true,
+      slug: 'koolabz', name: ['Koolabz', 'Koolabz'], mono: 'KZ', category: 'apps', color: '#7C5CFF', freelance: true,
       phones: ['koolabz1', 'koolabz2', 'koolabz3'],
       tagline: ['منصة تربط البراندات بصناع المحتوى: حملات وعروض ودفعات', 'A platform connecting brands with creators: campaigns, offers and payouts'],
       challenge: ['المشروع اتبنى بنسبة كبيرة من مطور سابق، ومحتاج حد يستلمه ويقفله بمعمارية نظيفة.', 'A previous developer had built most of the project, and it needed someone to take it over and finish it on a clean architecture.'],
