@@ -53,7 +53,9 @@
       <h2 class="h2">${esc(title)}</h2>
       ${sub ? `<p class="sub">${esc(sub)}</p>` : ''}
     </div>`;
-  const mono = (p, sz = 40) => `<span class="mono" style="--c:${p.color};--sz:${sz}px" aria-hidden="true">${esc(p.mono)}</span>`;
+  const mono = (p, sz = 40) => p.icon
+    ? `<img class="mono" style="--sz:${sz}px;background:#fff" src="assets/shots/${p.icon}.webp" alt="" width="${sz}" height="${sz}" loading="lazy">`
+    : `<span class="mono" style="--c:${p.color};--sz:${sz}px" aria-hidden="true">${esc(p.mono)}</span>`;
   const btn = (label, { to, ext, cls = '', icon, brandIcon, attrs = '' } = {}) => {
     const inner = `${brandIcon ? brand(brandIcon) : ''}${icon ? ic(icon, icon === 'arrow' ? 'flip' : '') : ''}<span>${esc(label)}</span>`;
     if (ext) return `<a class="btn ${cls}" href="${ext}" target="_blank" rel="noopener" ${attrs}>${inner}</a>`;
@@ -70,10 +72,17 @@
 <span class="k">$stack</span>   = [${stack}];${feats ? `\n<span class="k">$ships</span>   = [${feats}\n];` : ''}
 <span class="k">$status</span>  = <span class="v">'${p.link ? 'live' : 'production'}'</span>;</pre></div>`;
   };
-  const visual = (p, big = false) => {
-    if (p.shot) return `<div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="${shotSrc(p.shot)}" alt="${esc(L(p.name))}" loading="lazy"></div>`;
+  /* A designed cover for projects with no public screenshot. */
+  const cover = (p, big = false) => `
+    <div class="cover ${big ? 'big' : ''}" style="--c:${p.color}">
+      ${mono(p, big ? 72 : 52)}
+      <b>${esc(L(p.name))}</b>
+      <div class="cover-tech">${p.tech.slice(0, big ? 6 : 3).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+    </div>`;
+  const visual = (p) => {
     if (p.phones) return `<div class="phone"><img src="${shotSrc(p.phones[0])}" alt="${esc(L(p.name))}" loading="lazy"></div>`;
-    return codeWindow(p, big ? 8 : 4);
+    if (p.shot) return `<div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><img src="${shotSrc(p.shot)}" alt="${esc(L(p.name))}" loading="lazy"></div>`;
+    return cover(p);
   };
 
   const projectCard = (p, i = 0) => `
@@ -82,7 +91,7 @@
       <div class="pcard-body">
         <div class="pcard-title">${mono(p)}<span>${esc(L(p.name))}</span></div>
         <p>${esc(L(p.tagline))}</p>
-        <div class="chips"><span class="chip">${esc(L(S.categories[p.category]))}</span>${p.freelance ? `<span class="chip badge-free">${tt('عمل حر', 'Freelance')}</span>` : ''}${p.link ? `<span class="chip plain">${tt('موقع منشور', 'Live')}</span>` : ''}</div>
+        <div class="chips"><span class="chip">${esc(L(S.categories[p.category]))}</span>${p.freelance ? `<span class="chip badge-free">${tt('عمل حر', 'Freelance')}</span>` : ''}${p.link ? `<span class="chip plain">${tt('موقع منشور', 'Live')}</span>` : ''}${p.appStore || p.googlePlay ? `<span class="chip plain">${tt('على المتاجر', 'On the stores')}</span>` : ''}</div>
       </div>
     </a>`;
 
@@ -254,7 +263,7 @@
       if (filterCat === 'freelance' && !p.freelance) return false;
       if (filterCat !== 'all' && filterCat !== 'freelance' && p.category !== filterCat) return false;
       if (!q) return true;
-      const hay = [p.name[0], p.name[1], p.tagline[0], p.tagline[1], p.tech.join(' '), p.company || ''].join(' ').toLowerCase();
+      const hay = [p.name[0], p.name[1], p.tagline[0], p.tagline[1], p.tech.join(' '), p.company || '', p.link || ''].join(' ').toLowerCase();
       return hay.includes(q);
     });
     $('#plist').innerHTML = list.length
@@ -267,26 +276,31 @@
     const p = S.projects.find((x) => x.slug === slug);
     if (!p) return notFound();
     const related = S.projects.filter((x) => x.slug !== p.slug && x.category === p.category).concat(S.projects.filter((x) => x.slug !== p.slug && x.category !== p.category && x.featured)).slice(0, 3);
-    const gallery = p.shot
-      ? `<div class="browser" style="width:100%"><div class="browser-bar"><i></i><i></i><i></i></div><img src="${shotSrc(p.shot)}" alt="${esc(L(p.name))}"></div>`
-      : p.phones
-        ? `<div class="gallery">${p.phones.map((s) => `<div class="phone"><img src="${shotSrc(s)}" alt="${esc(L(p.name))}" loading="lazy"></div>`).join('')}</div>`
-        : `<div style="max-width:640px">${codeWindow(p, 8)}</div>`;
+    const gallery = [
+      p.shot ? `<div class="browser" style="width:100%"><div class="browser-bar"><i></i><i></i><i></i></div><img src="${shotSrc(p.shot)}" alt="${esc(L(p.name))}"></div>` : '',
+      p.phones ? `<div class="gallery">${p.phones.map((s) => `<div class="phone"><img src="${shotSrc(s)}" alt="${esc(L(p.name))}" loading="lazy"></div>`).join('')}</div>` : '',
+      !p.shot && !p.phones ? `<div class="grid" style="--min:300px">${cover(p, true)}${codeWindow(p, 8)}</div>` : '',
+    ].join('<div style="height:24px"></div>');
+    const story = p.challenge
+      ? `<div class="grid" style="--min:340px">
+          <div class="card reveal"><p class="label">${tt('التحدي', 'The challenge')}</p><p class="prose">${esc(L(p.challenge))}</p></div>
+          <div class="card reveal"><p class="label">${tt('الحل', 'The solution')}</p><p class="prose">${esc(L(p.solution))}</p></div>
+        </div>`
+      : `<div class="card reveal"><p class="label">${tt('عن المشروع', 'About the project')}</p><p class="prose">${esc(L(p.about))}</p></div>`;
     return `
     <section class="band dark on-dark page-hero" style="--c:${p.color}"><div class="wrap">
       <div class="detail-head">${mono(p, 64)}<div><span class="chip">${esc(L(S.categories[p.category]))}</span>${p.freelance ? ` <span class="chip badge-free">${tt('عمل حر', 'Freelance')}</span>` : ''}</div></div>
       ${heading({ title: L(p.name), sub: L(p.tagline) })}
       <div class="btns trailing">
         ${p.link ? btn(tt('زور الموقع', 'Visit the site'), { ext: p.link, icon: 'external' }) : ''}
-        ${btn(tt('عايز حاجة زي كده', 'I want something similar'), { to: href('/contact'), cls: p.link ? 'ghost' : '' })}
+        ${p.appStore ? btn('App Store', { ext: p.appStore, cls: p.link ? 'ghost' : '', brandIcon: 'apple' }) : ''}
+        ${p.googlePlay ? btn('Google Play', { ext: p.googlePlay, cls: p.link || p.appStore ? 'ghost' : '', brandIcon: 'play' }) : ''}
+        ${btn(tt('عايز حاجة زي كده', 'I want something similar'), { to: href('/contact'), cls: p.link || p.appStore || p.googlePlay ? 'ghost' : '' })}
         ${btn(tt('كل المشاريع', 'All projects'), { to: href('/projects'), cls: 'ghost' })}
       </div>
     </div></section>
     <section class="band"><div class="wrap">
-      <div class="grid" style="--min:340px">
-        <div class="card reveal"><p class="label">${tt('التحدي', 'The challenge')}</p><p style="color:var(--muted);line-height:1.75;font-size:16px;margin:0">${esc(L(p.challenge))}</p></div>
-        <div class="card reveal"><p class="label">${tt('الحل', 'The solution')}</p><p style="color:var(--muted);line-height:1.75;font-size:16px;margin:0">${esc(L(p.solution))}</p></div>
-      </div>
+      ${story}
       <div style="height:20px"></div>
       <div class="grid" style="--min:340px">
         <div class="card reveal"><p class="label">${tt('اللي اتبنى', 'What was built')}</p>
@@ -298,7 +312,7 @@
         </div>
       </div>
       <div style="height:32px"></div>
-      <div class="reveal"><p class="label">${p.shot || p.phones ? tt('لقطات', 'Screenshots') : tt('نظرة على المشروع', 'A look at the project')}</p>${gallery}</div>
+      <div class="reveal"><p class="label">${p.shot || p.phones ? tt('صور من المشروع', 'Screenshots') : tt('نظرة على المشروع', 'A look at the project')}</p>${gallery}</div>
     </div></section>
     ${related.length ? `<section class="band alt"><div class="wrap">${heading({ title: tt('مشاريع مشابهة', 'Related projects') })}<div style="height:26px"></div><div class="grid cols-3" style="--min:270px">${related.map(projectCard).join('')}</div></div></section>` : ''}
     ${closingCta()}`;
