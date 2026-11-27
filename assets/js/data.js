@@ -39,8 +39,8 @@ window.SITE = (() => {
     tools: ['أدوات', 'Tools'],
   };
 
-  /* Tech logos from the Devicon set, used by the orbit and the marquee. */
-  const dev = (n, v = 'original') => `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${n}/${n}-${v}.svg`;
+  /* Tech logos from the Devicon set (saved locally), used by the orbit and the marquee. */
+  const dev = (n) => `assets/tech/${n}.svg`;
   const techLogos = [
     { name: 'Laravel', src: dev('laravel') },
     { name: 'PHP', src: dev('php') },

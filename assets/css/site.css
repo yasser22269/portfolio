@@ -82,8 +82,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn.navy { background: var(--navy); color: #fff; }
 .btn.navy:hover { background: color-mix(in srgb, var(--navy) 84%, #fff); }
 .btn svg, .btn img, .btn .bmask { width: 18px; height: 18px; flex: none; }
-.bmask { display: inline-block; width: 18px; height: 18px; background: currentColor; flex: none;
-  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
+.bmask { display: inline-block; width: 18px; height: 18px; flex: none; vertical-align: middle; }
 .dock-btn .bmask, .dock-btn svg { width: calc(var(--s) * .5); height: calc(var(--s) * .5); }
 .socials .bmask { color: #fff; }
 .sicon .bmask { width: 22px; height: 22px; }
