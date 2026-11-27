@@ -713,28 +713,89 @@
           <button class="guide-avatar" id="guide-avatar" aria-label="${tt('افتح المساعد', 'Open the guide')}"><img src="assets/img/photo.webp" alt=""></button>
           <button class="guide-x" id="guide-x" aria-label="${tt('إخفاء المساعد', 'Hide the guide')}">${ic('close')}</button>
         </div>
-        <div class="guide-bubble" id="guide-bubble" hidden><span id="guide-text"></span><i class="caret"></i></div>
+        <button class="guide-bubble" id="guide-bubble" hidden><span id="guide-text"></span><i class="caret"></i></button>
       </div>`;
     $('#guide-avatar').addEventListener('click', () => { guideOpen = !guideOpen; renderPanel(); });
+    $('#guide-bubble').addEventListener('click', () => { guideOpen = true; renderPanel(); });
     $('#guide-x').addEventListener('click', () => { guideHidden = true; guideOpen = false; store.set('guide_hidden', '1'); renderGuide(page); });
     renderPanel();
     typeLoop();
   }
-  function renderPanel(answer) {
+  /* Assistant chat: answers for Yasser from the intents in data.js. */
+  const chat = [];
+  const normalize = (s) => String(s).toLowerCase()
+    .replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+  const hasWord = (text, word) => {
+    const w = normalize(word);
+    if (/^[a-z0-9 .+-]+$/.test(w) && w.length <= 4) return new RegExp(`(^|[^a-z])${w.replace(/[.+]/g, '\\$&')}([^a-z]|$)`).test(text);
+    return text.includes(w);
+  };
+  function answer(question) {
+    const text = normalize(question);
+    const A = S.assistant;
+    let hits = A.intents.map((it) => ({ it, score: it.words.filter((w) => hasWord(text, w)).length })).filter((h) => h.score).sort((a, b) => b.score - a.score);
+    const specific = hits.filter((h) => !['greet', 'thanks', 'anything'].includes(h.it.id));
+    if (specific.length) hits = specific.slice(0, 2);
+    else hits = hits.slice(0, 1);
+    // Projects named in the question (by name or technology).
+    const named = S.projects.filter((p) => [p.name[0], p.name[1], p.slug.replace(/-/g, ' ')].some((n) => normalize(n).length >= 3 && text.includes(normalize(n))));
+    const slugs = [...new Set([...named.map((p) => p.slug), ...hits.flatMap((h) => h.it.projects || [])])].slice(0, 3);
+    if (!hits.length && !slugs.length) return { text: L(A.fallback), whatsapp: question };
+    const parts = hits.map((h) => L(h.it.reply));
+    if (!hits.length) parts.push(L(A.projectsIntro));
+    const action = hits.find((h) => h.it.action)?.it.action;
+    const wa = hits.some((h) => h.it.whatsapp) ? question : null;
+    return { text: parts.join('\n\n'), projects: slugs, action, whatsapp: wa };
+  }
+  function botHtml(m) {
+    const projects = (m.projects || []).map((s) => S.projects.find((p) => p.slug === s)).filter(Boolean);
+    return `<p>${esc(m.text).replace(/\n\n/g, '</p><p>')}</p>
+      ${projects.length ? `<div class="chat-projects">${projects.map((p) => `<a href="${href('/projects/' + p.slug)}">${mono(p, 28)}<span>${esc(L(p.name))}</span></a>`).join('')}</div>` : ''}
+      ${m.action ? btn(L(m.action.label), { to: href(m.action.path), cls: 'sm' }) : ''}
+      ${m.whatsapp ? btn(tt('كمّل مع ياسر على واتساب', 'Continue with Yasser on WhatsApp'), { ext: waLink(tt(`السلام عليكم يا ياسر، سؤالي: ${m.whatsapp}`, `Hi Yasser, my question: ${m.whatsapp}`)), cls: 'sm wa', brandIcon: 'whatsapp' }) : ''}`;
+  }
+  function renderChatLog() {
+    const log = $('#chat-log');
+    if (!log) return;
+    const msgs = [{ from: 'bot', text: L(S.assistant.welcome) }, ...chat];
+    log.innerHTML = msgs.map((m) => m.from === 'me'
+      ? `<div class="msg me">${esc(m.text)}</div>`
+      : m.typing ? `<div class="msg bot typing"><i></i><i></i><i></i></div>` : `<div class="msg bot">${botHtml(m)}</div>`).join('')
+      + (chat.length ? '' : `<div class="chat-chips">${S.assistant.suggestions.map((s, i) => `<button class="chip-btn" data-s="${i}">${esc(L(s))}</button>`).join('')}</div>`);
+    log.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => ask(L(S.assistant.suggestions[+b.dataset.s]))));
+    log.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => { guideOpen = false; renderPanel(); }));
+    log.scrollTop = log.scrollHeight;
+  }
+  function ask(q) {
+    q = q.trim();
+    if (!q) return;
+    chat.push({ from: 'me', text: q });
+    const pending = { from: 'bot', typing: true };
+    chat.push(pending);
+    renderChatLog();
+    setTimeout(() => { Object.assign(pending, answer(q), { typing: false }); renderChatLog(); }, 450 + Math.min(900, q.length * 12));
+  }
+  function renderPanel() {
     const panel = $('#guide-panel');
     if (!panel) return;
     panel.hidden = !guideOpen;
     $('#guide-bubble') && ($('#guide-bubble').style.visibility = guideOpen ? 'hidden' : '');
     if (!guideOpen) return;
     panel.innerHTML = `
-      <div class="guide-top"><b>${tt('أهلًا! أقدر أساعدك في إيه؟', 'Hi! How can I help?')}</b><button class="hicon" id="guide-close" aria-label="${tt('إغلاق', 'Close')}">${ic('close')}</button></div>
-      ${answer ? `<div class="guide-answer"><p class="q">${esc(L(answer.q))}</p><p>${esc(L(answer.a))}</p>${btn(L(answer.action), { to: href(answer.path) })}<button class="guide-back" id="guide-back">${tt('أسئلة تانية', 'Other questions')}</button></div>`
-        : `<div class="guide-qs">${S.guide.answers.map((a, i) => `<button class="guide-q" data-i="${i}">${esc(L(a.q))}</button>`).join('')}</div>`}
-      <a class="guide-wa" href="${waLink()}" target="_blank" rel="noopener">${brand('whatsapp')} ${tt('أو كلمني على واتساب', 'Or chat on WhatsApp')}</a>`;
+      <div class="guide-top">
+        <img src="assets/img/photo.webp" alt="">
+        <div><b>${tt('مساعد ياسر الذكي', "Yasser's assistant")}</b><span><i class="online"></i>${tt('متاح دلوقتي', 'Online now')}</span></div>
+        <button class="hicon" id="guide-close" aria-label="${tt('إغلاق', 'Close')}">${ic('close')}</button>
+      </div>
+      <div class="chat-log" id="chat-log" aria-live="polite"></div>
+      <form class="chat-form" id="chat-form">
+        <input id="chat-input" type="text" autocomplete="off" maxlength="300" placeholder="${esc(L(S.assistant.placeholder))}" aria-label="${esc(L(S.assistant.placeholder))}">
+        <button type="submit" aria-label="${tt('إرسال', 'Send')}">${ic('arrow', 'flip')}</button>
+      </form>`;
     $('#guide-close').addEventListener('click', () => { guideOpen = false; renderPanel(); });
-    panel.querySelectorAll('.guide-q').forEach((b) => b.addEventListener('click', () => renderPanel(S.guide.answers[+b.dataset.i])));
-    $('#guide-back')?.addEventListener('click', () => renderPanel());
-    panel.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => { guideOpen = false; }));
+    $('#chat-form').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#chat-input'); ask(i.value); i.value = ''; });
+    renderChatLog();
+    setTimeout(() => $('#chat-input')?.focus(), 30);
   }
   function guideLine() {
     const section = S.guide.lines[guideSection];
