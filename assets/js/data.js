@@ -117,19 +117,6 @@ window.SITE = (() => {
       role: ['تطوير كامل (Full-stack) من تصميم Figma للنشر', 'Full-stack build from the Figma design to deployment'],
     }),
     P({
-      slug: 'easyorder', name: ['إيزي أوردر', 'EasyOrder'], mono: 'EO', category: 'commerce', color: '#7B61FF',
-      tagline: ['منصة متاجر متعددة المستأجرين بقاعدة بيانات ودومين فرعي لكل متجر', 'A multi-tenant commerce platform with a database and subdomain per store'],
-      challenge: ['كل تاجر محتاج متجر مستقل ببياناته، وتجهيز المتجر لازم يكون تلقائي وآمن.', 'Every merchant needs an isolated store with its own data, provisioned automatically and safely.'],
-      solution: ['بنيت تجهيز المتاجر بقواعد بيانات معزولة ودومينات فرعية، مع variants وسلة وكوبونات وطلبات داخل Transactions، وبوابات دفع وشحن قابلة للتبديل.', 'I built store provisioning with isolated databases and subdomains, product variants, cart and coupons, transactional orders, and swappable payment and shipping drivers.'],
-      features: [
-        ['قاعدة بيانات ودومين فرعي لكل متجر', 'A database and subdomain for every store'],
-        ['منتجات بـ variants وسلة وكوبونات', 'Product variants, cart and coupons'],
-        ['طلبات داخل Database Transactions', 'Orders inside database transactions'],
-        ['Drivers قابلة للتبديل للدفع والشحن', 'Swappable payment and shipping drivers'],
-      ],
-      tech: ['Laravel', 'MySQL', 'stancl/tenancy', 'Livewire'],
-    }),
-    P({
       slug: 'willgo', name: ['ويل جو', 'Will-Go'], mono: 'WG', category: 'delivery', color: '#FF8A00', featured: true,
       icon: 'willgo_icon', phones: ['willgo2', 'willgo1', 'willgo3'], googlePlay: 'https://play.google.com/store/apps/details?id=com.rowad.willgo',
       tagline: ['منصة مطاعم وتوصيل بتطبيقات للعميل والمطعم والسائق', 'A restaurant and delivery platform with customer, restaurant and driver apps'],
@@ -659,7 +646,7 @@ window.SITE = (() => {
       intro: ['بصمم منصات SaaS بعزل كامل لبيانات كل عميل، وتجهيز تلقائي للحساب والدومين الفرعي.', 'I design SaaS platforms with fully isolated customer data and automatic account and subdomain provisioning.'],
       includes: [['Multi-tenancy بقواعد بيانات منفصلة', 'Multi-tenancy with separate databases'], ['دومينات فرعية لكل عميل', 'A subdomain per customer'], ['خطط واشتراكات', 'Plans and subscriptions'], ['Drivers قابلة للتبديل', 'Swappable drivers']],
       tiers: [{ name: ['أساسي', 'Starter'], price: 1200, days: 25, includes: [['Multi-tenancy', 'Multi-tenancy'], ['دومين فرعي لكل عميل', 'A subdomain per customer']] }, { name: ['قياسي', 'Standard'], price: 2000, days: 35, includes: [['خطط واشتراكات', 'Plans and subscriptions'], ['لوحة لكل عميل', 'A panel per customer']] }, { name: ['متقدم', 'Advanced'], price: 3200, days: 50, includes: [['دفع وفواتير', 'Payments and invoices'], ['Drivers قابلة للتبديل', 'Swappable drivers']] }],
-      related: ['easyorder', 'beensourcing'],
+      related: ['beensourcing', 'sukna'],
     },
     {
       slug: 'websites', icon: 'web', title: ['مواقع من Figma و WordPress و Webflow', 'Websites from Figma, WordPress and Webflow'],

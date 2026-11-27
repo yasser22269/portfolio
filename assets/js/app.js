@@ -339,8 +339,7 @@
         ${p.link ? btn(tt('زور الموقع', 'Visit the site'), { ext: p.link, icon: 'external' }) : ''}
         ${p.appStore ? btn('App Store', { ext: p.appStore, cls: p.link ? 'ghost' : '', brandIcon: 'apple' }) : ''}
         ${p.googlePlay ? btn('Google Play', { ext: p.googlePlay, cls: p.link || p.appStore ? 'ghost' : '', brandIcon: 'play' }) : ''}
-        ${btn(tt('عايز حاجة زي كده', 'I want something similar'), { to: href('/contact'), cls: p.link || p.appStore || p.googlePlay ? 'ghost' : '' })}
-        ${btn(tt('كل المشاريع', 'All projects'), { to: href('/projects'), cls: 'ghost' })}
+        ${btn(tt('كل المشاريع', 'All projects'), { to: href('/projects'), cls: p.link || p.appStore || p.googlePlay ? 'ghost' : '' })}
       </div>
     </div></section>
     <section class="band" data-section="story"><div class="wrap">
